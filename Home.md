@@ -18,3 +18,5 @@ _Coming soon_
 _Coming soon_
 ### CMake build options
 _Coming soon_
+### How can I turn on logging?
+_Coming soon_
