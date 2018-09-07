@@ -123,11 +123,11 @@ And its script CMakeLists.txt:
 ```cmake
 cmake_minimum_required(VERSION 3.5)
 project(s3sample)
-find_package(AWSSDK REQUIRED)
+find_package(AWSSDK REQUIRED COMPONENTS s3)
 set(CMAKE_CXX_STANDARD 11)
 add_executable(s3sample "program.cpp")
 # list all deps for static linking
-target_link_libraries(s3sample aws-cpp-sdk-s3 aws-cpp-sdk-core)
+target_link_libraries(s3sample ${AWSSDK_LINK_LIBRARIES})
 target_compile_options(s3sample PRIVATE "-Wall" "-Werror")
 ```
 Create a directory in your preferred location for the sample program and build and run the sample program:
@@ -142,5 +142,4 @@ $ export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 $ ./s3sample s3.us-west-2.amazonaws.com SomeBucket SomeKey ALocalFile
 ```
 The `LD_LIBRARY_PATH` step is necessary because `/usr/local/lib` is not included by default in this distro (for security reasons)
-
 
