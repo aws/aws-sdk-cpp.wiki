@@ -40,14 +40,27 @@ Aws::ShutdownAPI(options);
 Currently we support the following compilers:
 1. GCC 4.9.x and later
 1. Clang 3.3 and later
-1. MSVC 12.0 and later i.e. Visual Studio 2013 and later
+1. Visual Studio 2015 and later
 ### I'm stuck with an old compiler (pre-C++11), how can I use the SDK?
 _Coming soon_
 ### What versioning scheme do you follow?
-_Coming soon_
+Major.Minor.Patch
+- Major increments are reserved to overhauls (we haven't needed this yet)
+- Minor increments are used when source-level breaking changes are introduced. We try our best to minimize this.
+- Patch increments are used for the frequent service updates.
 ### What is the deal with `InitAPI` and `ShutdownAPI`?
 _Coming soon_
 ### Why do you have `Aws::String`? How is it different from `std::string`?
 _Coming soon_
 ### CMake build options
-_Coming soon_
+In addition to all the standard CMake options you can pass, the following options are specific to the SDK.
+
+#### `-DBUILD_ONLY`
+This option allows you to build selective services rather than the whole SDK. This can be quite handy if all you're interested is using a single service, for example, to build just S3 & Lambda you can pass `-DBUILD_ONLY="s3,lambda"`
+
+#### `-DBUILD_DEPS`
+By default this option is turned on. To build the third-party dependencies separately from the SDK build, pass `OFF`.
+
+#### `-DREGENERATE_CLIENTS`
+By default this option is turned off. To re-generate the service clients as part of the build, pass `ON`.
+Note: This invokes the code generator, which is built using Java (I know). You must have the JDK, maven and python available on the machine when regenerating clients.
