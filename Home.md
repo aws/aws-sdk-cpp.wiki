@@ -41,8 +41,7 @@ Currently we support the following compilers:
 1. GCC 4.9.x and later
 1. Clang 3.3 and later
 1. Visual Studio 2015 and later
-### I'm stuck with an old compiler (pre-C++11), how can I use the SDK?
-_Coming soon_
+
 ### What versioning scheme do you follow?
 Major.Minor.Patch
 - Major increments are reserved to overhauls (we haven't needed this yet)
