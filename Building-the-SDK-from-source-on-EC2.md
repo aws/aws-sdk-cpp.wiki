@@ -136,7 +136,7 @@ $ cd ~
 $ mkdir s3sample
 $ vim program.cpp
 $ vim CMakeLists.txt
-$ mkdir build; cd build; cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo
+$ mkdir build; cd build; cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_SHARED_LIBS=ON
 $ make
 $ export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 $ ./s3sample s3.us-west-2.amazonaws.com SomeBucket SomeKey ALocalFile
